@@ -1,0 +1,103 @@
+-- Load Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Create Main UI Window
+local Window = Rayfield:CreateWindow({
+   Name = "Universal Hub - Multi Script",
+   LoadingTitle = "Loading System...",
+   LoadingSubtitle = "by User",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "RayfieldHub",
+      FileName = "Config"
+   },
+   KeySystem = false, -- Disabled key system for instant access
+})
+
+-- Create Tab (Menu Category)
+local Tab = Window:CreateTab("Main Menu", 4483362458)
+
+-- 1. Teleport (Click TP Tool)
+Tab:CreateButton({
+   Name = "1. Teleport (Click to TP)",
+   Callback = function()
+      local mouse = game.Players.LocalPlayer:GetMouse()
+      local tool = Instance.new("Tool")
+      tool.RequiresHandle = false
+      tool.Name = "Equip to Click TP"
+      tool.Activated:Connect(function()
+         local pos = mouse.Hit.Position + Vector3.new(0, 2.5, 0)
+         if game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(pos)
+         end
+      end)
+      tool.Parent = game.Players.LocalPlayer.Backpack
+      Rayfield:Notify({Title = "Success", Content = "Click TP tool added to your inventory!", Duration = 3})
+   end,
+})
+
+-- 2. Invisibility
+Tab:CreateButton({
+   Name = "2. Invisibility",
+   Callback = function()
+      local success, err = pcall(function()
+         loadstring(game:HttpGet('https://pastebin.com/raw/3Rnd9rHf'))()
+      end)
+      if success then
+         Rayfield:Notify({Title = "Success", Content = "Invisibility script executed successfully.", Duration = 3})
+      else
+         Rayfield:Notify({Title = "Error", Content = "Failed to load invisibility script in this game.", Duration = 3})
+      end
+   end,
+})
+
+-- 3. Boombox / Music Player
+Tab:CreateButton({
+   Name = "3. Boombox",
+   Callback = function()
+      pcall(function()
+         loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-QuanHub-Boombox-192684"))()
+      end)
+      Rayfield:Notify({Title = "Success", Content = "Boombox script activated.", Duration = 3})
+   end,
+})
+
+-- 4. Fly Script
+Tab:CreateButton({
+   Name = "4. Fly",
+   Callback = function()
+      pcall(function()
+         loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fly-Script-PRO-MAX-35044"))()
+      end)
+      Rayfield:Notify({Title = "Success", Content = "Fly script activated.", Duration = 3})
+   end,
+})
+
+-- 5. God Mode (Works on some games)
+Tab:CreateButton({
+   Name = "5. God Mode",
+   Callback = function()
+      pcall(function()
+         loadstring(game:HttpGet("https://raw.githubusercontent.com/miglels33/God-Mode-Script/refs/heads/main/GodModeScript.md"))()
+      end)
+      Rayfield:Notify({Title = "Notice", Content = "God mode executed (Works on supported games only).", Duration = 4})
+   end,
+})
+
+-- 6. Emotes Script
+Tab:CreateButton({
+   Name = "6. Emotes",
+   Callback = function()
+      pcall(function()
+         loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-7yd7-I-Emote-Script-48024"))()
+      end)
+      Rayfield:Notify({Title = "Success", Content = "Emotes script activated.", Duration = 3})
+   end,
+})
+
+-- Notification on script load complete
+Rayfield:Notify({
+   Title = "Script Loaded!",
+   Content = "UI is ready to use.",
+   Duration = 5
+})
